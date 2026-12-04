@@ -1,0 +1,3 @@
+extends ControllerComponent
+
+class_name PlayerController
