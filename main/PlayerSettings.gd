@@ -2,10 +2,6 @@ extends Resource
 
 class_name PlayerSettings
 
-var mouse_sensitivity: float
-
-var up: InputEvent
-var down: InputEvent
-var left: InputEvent
-var right: InputEvent
-var shoulder_swap: InputEvent
+@export_category("controls")
+@export var mouse_sensitiviy: float = 1.0
+@export var key_bindings: Dictionary[String, InputEvent]

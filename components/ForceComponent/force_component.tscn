@@ -1,6 +1,0 @@
-[gd_scene format=3 uid="uid://dsqsedyujjlbj"]
-
-[ext_resource type="Script" uid="uid://yxusncjahhag" path="res://components/ForceComponent/ForceComponent.gd" id="1_3c5eq"]
-
-[node name="force_component" type="Node" unique_id=1631734939]
-script = ExtResource("1_3c5eq")

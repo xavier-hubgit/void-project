@@ -2,17 +2,24 @@ extends Node
 
 class_name HealthComponent
 
-var max_health: float 
-var current_health: float
-
-signal damaged (damage_taken: float, damaged_health_componet: HealthComponent)
+signal damaged(damage_taken: float, damaged_health_component: HealthComponent)
 signal died
 
-func _ready() -> void:
-	current_health = max_health
+var max_health: float = 1.0
+var current_health: float = 1.0
+var _is_dead: bool = false
 
-func damage(attack: AttackData):
-	current_health -= attack.damage
+## Called by the parent (call down) after the component is ready.
+func initialize(new_max_health: float) -> void:
+	max_health = new_max_health
+	current_health = new_max_health
+	_is_dead = false
+
+func damage(attack: AttackData) -> void:
+	if _is_dead:
+		return
+	current_health = current_health - attack.damage
 	damaged.emit(attack.damage, self)
-	if current_health <= 0:
+	if current_health <= 0.0:
+		_is_dead = true
 		died.emit()

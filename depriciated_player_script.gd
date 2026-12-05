@@ -2,8 +2,8 @@ extends CharacterBody3D
 
 # WARNING!!! depriciated and unusable. 
 # only here for reference 
-var speed = 5.0
-const jump_velocity = 4.5
+var speed: float= 5.0
+const jump_velocity: float = 4.5
 
 var mouse_sensitivity: float = 0.005
 var right_shoulder_position: float = 0.8
@@ -38,7 +38,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		camera_tween.tween_property(player_camera, "fov", 90, 0.25)
 
 var on_right_shoulder: bool = true
-func swap_shoulder():
+func swap_shoulder() -> void:
 	var camera_tween: Tween = create_tween()	
 	if on_right_shoulder:
 		camera_tween.tween_property(player_camera, "position:x", left_shoulder_position, 0.25)

@@ -1,23 +1,18 @@
 extends Node
 
 class_name MovementComponent
-## takes forces from other nodes and translates them into movement
+## takes forces from other nodes and sums them into a velocity
 
-var body: CharacterBody3D
-var acting_forces: Dictionary[String, Vector3]
-var final_velocity: Vector3
+var _forces: Dictionary[StringName, Vector3] = {}
 
-func _physics_process(_delta: float) -> void:
-	# sets final velocity equal to all the acting forces 
-	final_velocity = acting_forces.values().reduce(sum)
-	body.velocity = final_velocity
-	body.move_and_slide()	
+func set_force(force_name: StringName, force_value: Vector3) -> void:
+	_forces[force_name] = force_value
 
-func sum(accum, number):
-	return accum + number
+func remove_force(force_name: StringName) -> void:
+	_forces.erase(force_name)
 
-func remove_force(force):
-	acting_forces.erase(force)
-
-func move(force: String, force_value: Vector3):
-	acting_forces[force] = force_value
+func get_velocity() -> Vector3:
+	var total: Vector3 = Vector3.ZERO
+	for force_name: StringName in _forces:
+		total += _forces[force_name]
+	return total
