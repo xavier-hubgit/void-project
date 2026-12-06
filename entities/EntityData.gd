@@ -13,4 +13,3 @@ class_name EntityData
 
 @export_category("combat")
 @export var health: float
-@export var proc_coefficient: float

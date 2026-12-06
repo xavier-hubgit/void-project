@@ -1,11 +1,21 @@
 extends Resource
 
 class_name AttackData
+## Read-only definition of one attack. Weapons and enemies point at these.
+
+enum Kind { MELEE, RANGED }
 
 @export_category("identification")
-@export var scene: PackedScene
+@export var projectile_scene: PackedScene
 
 @export_category("combat")
+@export var kind: Kind = Kind.RANGED
 @export var damage: float
-@export var force_value: float
-@export var force_duration: float
+@export var proc_coefficient: float = 1.0
+@export var knockback_force: float
+
+@export_category("ranged")
+## 0 means skip the raycast and spawn the projectile immediately.
+@export var hitscan_range: float
+@export var projectile_speed: float
+@export var max_range: float
