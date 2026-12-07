@@ -14,7 +14,7 @@ func initialize(new_max_health: float) -> void:
 	max_health = new_max_health
 	current_health = new_max_health
 
-func damage(attack: AttackData) -> void:
+func damage(attack: HitInfo) -> void:
 	if is_dead:
 		return
 	current_health = current_health - attack.damage

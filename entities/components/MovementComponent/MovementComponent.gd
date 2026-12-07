@@ -22,16 +22,14 @@ class_name MovementComponent
 @export var ground_friction: float = 20.0
 @export var air_friction: float = 4.0
 
-var speed: float
-var jump_force: float
+var _stats: EntityStats
+
+## called by the parent
+func initialize(new_stats: EntityStats) -> void:
+	_stats = new_stats
 
 var _impulse: Vector3 = Vector3.ZERO
 var _gravity: float = float(ProjectSettings.get_setting("physics/3d/default_gravity"))
-
-## Called by the parent.
-func initialize(new_speed: float, new_jump_force: float) -> void:
-	speed = new_speed
-	jump_force = new_jump_force
 
 ## Instant shove, added to the velocity on the next physics frame.
 func apply_knockback(impulse: Vector3) -> void:
@@ -46,6 +44,9 @@ func compute_velocity(
 	var velocity: Vector3 = current + _impulse
 	_impulse = Vector3.ZERO
 
+	var speed: float = _stats.get_value(EntityStats.SPEED)
+	var jump_force: float = _stats.get_value(EntityStats.JUMP_FORCE)
+	
 	var friction: float = ground_friction if on_floor else air_friction
 	var walk: Vector3 = move_dir.limit_length(1.0) * speed
 	var target: Vector3 = Vector3(walk.x, velocity.y, walk.z)

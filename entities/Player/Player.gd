@@ -1,3 +1,1 @@
-extends ControllerComponent
-
-class_name PlayerController
+extends Node
