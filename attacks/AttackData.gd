@@ -6,7 +6,7 @@ class_name AttackData
 enum Kind { MELEE, RANGED }
 
 @export_category("identification")
-@export var projectile_scene: PackedScene
+@export var Attack_scene: PackedScene
 
 @export_category("combat")
 @export var kind: Kind = Kind.RANGED
@@ -19,6 +19,10 @@ enum Kind { MELEE, RANGED }
 @export var hitscan_range: float
 @export var projectile_speed: float
 @export var max_range: float
+
+## NOTE: these 3 should be on their respective modifiers. 
+## most things won't need to know about this stuff
+
 ## Radians per second. 0 means it flies straight.
 @export var homing_turn_rate: float = 0.0
 ## 0 means a ray (a point). Above 0 uses a sphere cast.

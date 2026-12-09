@@ -11,8 +11,9 @@ class_name WeaponComponent
 ## World geometry plus hurtbox layers.
 @export_flags_3d_physics var hit_mask: int
 
+@export var attack: AttackData
 var _weapon: WeaponData
-var _stack: ItemStack
+var _loaded_ammo: int = 0
 var _pool: ProjectilePool
 var _next_fire_ms: int = 0
 var _ray_exclude: Array[RID] = []
@@ -70,7 +71,7 @@ func _try_fire() -> void:
 			_deliver(hit, result)
 			return
 		projectile_start = end
-	_pool.spawn(hit, projectile_start, direction, attack)
+	_pool.spawn(hit, projectile_start, direction, attack, upgrade_component, )
 
 
 func _raycast(from: Vector3, to: Vector3) -> Dictionary:

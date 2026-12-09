@@ -25,7 +25,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		camera_pivot.rotation_degrees.x = clamp(camera_pivot.rotation_degrees.x, -90.0, 90.0)
 
 	# swaps camera shoulder
-	if event.is_action_pressed("swap shoulder"):
+	if event.is_action_pressed("swap_shoulder"):
 		swap_shoulder()
 	
 	# handles aiming

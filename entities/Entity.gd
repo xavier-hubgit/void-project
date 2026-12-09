@@ -17,10 +17,8 @@ func _ready() -> void:
 	stats = EntityStats.new(entity_data)
 	stats.changed.connect(_on_stat_changed)
 
-	health_component.initialize(stats.get_value(EntityStats.MAX_HEALTH))
-	movement_component.initialize(
-			stats.get_value(EntityStats.SPEED),
-			stats.get_value(EntityStats.JUMP_FORCE))
+	health_component.initialize(stats)
+	movement_component.initialize(stats)
 	upgrade_component.initialize(stats)
 
 	health_component.damaged.connect(_on_damaged)
