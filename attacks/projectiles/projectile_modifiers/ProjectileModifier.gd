@@ -6,8 +6,8 @@ class_name ProjectileModifier
 
 
 ## Called by Projectile on every launch. Pooled projectiles are reused,
-## so override this to reset any per-shot state. target may be null.
-func begin(_target: Node3D) -> void:
+## so override this to reset any per-shot state.
+func begin(_start: Vector3, _direction: Vector3, _hit: HitInfo) -> void:
 	pass
 
 

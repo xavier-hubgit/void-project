@@ -4,9 +4,5 @@
 
 [resource]
 script = ExtResource("1_t3tvu")
-damage = 10.0
-fire_rate = 0.5
-knockback_force = 10.0
-proc_coefficient = 0.2
-risk = 2.0
+fire_rate = 2.0
 metadata/_custom_type_script = "uid://b4aql6s5m3s3o"

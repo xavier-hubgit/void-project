@@ -21,7 +21,7 @@ func _ready() -> void:
 	movement_component.initialize(stats)
 	upgrade_component.initialize(stats)
 
-	health_component.damaged.connect(_on_damaged)
+	health_component.on_damage.connect(_on_damaged)
 	health_component.died.connect(_on_died)
 
 

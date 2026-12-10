@@ -32,14 +32,13 @@ func setup(pool: ProjectilePool, hit_mask: int) -> void:
 
 
 ## Called by the pool each time the projectile is fired.
-## homing_target is chosen by the weapon. Null means no target.
+## Modifiers pick their own per-shot state (homing finds its target) in begin().
 func launch(
 		hit: HitInfo,
 		start: Vector3,
 		direction: Vector3,
 		attack: AttackData,
-		upgrade_component: UpgradeComponent,
-		homing_target: Node3D = null) -> void:
+		upgrade_component: UpgradeComponent) -> void:
 	_hit = hit
 	_upgrade_component = upgrade_component
 	_velocity = direction * attack.projectile_speed
@@ -51,12 +50,11 @@ func launch(
 		_exclude.append(shooter_body.get_rid())
 
 	for modifier: ProjectileModifier in modifiers:
-		modifier.begin(homing_target)
+		modifier.begin(start, direction, hit)
 
 	global_position = start
 	visible = true
 	set_physics_process(true)
-
 
 func _physics_process(delta: float) -> void:
 	for modifier: ProjectileModifier in modifiers:

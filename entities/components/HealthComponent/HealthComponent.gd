@@ -29,15 +29,15 @@ func damage(hit: HitInfo) -> void:
 
 
 func heal(amount: float) -> void:
-	var overheal: float = 0
 	current_health += amount
 	if current_health > max_health:
+		var overheal: float = 0
 		overheal = current_health - max_health
+		current_health = max_health
 		on_overheal.emit(overheal)
 	on_heal.emit(amount)
 	
 		
-
 ## Called by the body when the max health stat changes.
 ## raising it does not heal. Lowering it clamps current health.
 func set_max_health(new_max_health: float) -> void:

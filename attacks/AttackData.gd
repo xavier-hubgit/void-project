@@ -18,6 +18,7 @@ enum Kind { MELEE, RANGED }
 ## 0 means skip the raycast and spawn the projectile immediately.
 @export var hitscan_range: float
 @export var projectile_speed: float
+## 0 means don't spawn a projectile after raycasting
 @export var max_range: float
 
 ## NOTE: these 3 should be on their respective modifiers. 

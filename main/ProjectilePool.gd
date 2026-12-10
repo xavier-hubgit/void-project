@@ -23,24 +23,24 @@ func prewarm(scene: PackedScene) -> void:
 		_release_to_list(_create(scene), scene)
 
 
-## Step 4 for a slow shot. Returns the projectile in case the caller wants it.
+## Step 4 for a slow shot. Returns the projectile, or null if it couldn't spawn.
 func spawn(
 		hit: HitInfo,
 		start: Vector3,
 		direction: Vector3,
 		attack: AttackData,
-		upgrade_component: UpgradeComponent,
-		homing_target: Node3D = null) -> Projectile:
+		upgrade_component: UpgradeComponent) -> Projectile:
 	var scene: PackedScene = attack.projectile_scene
 	var list: Array = _free.get(scene, [])
 	var projectile: Projectile
 	if list.is_empty():
 		projectile = _create(scene)
+		if projectile == null:
+			return null # _create already logged why.
 	else:
 		projectile = list.pop_back()
-	projectile.launch(hit, start, direction, attack, upgrade_component, homing_target)
+	projectile.launch(hit, start, direction, attack, upgrade_component)
 	return projectile
-
 
 ## Called by the projectile itself when it hits something or runs out of range.
 func release(projectile: Projectile) -> void:
