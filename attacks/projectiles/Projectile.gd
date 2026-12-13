@@ -32,7 +32,6 @@ func setup(pool: ProjectilePool, hit_mask: int) -> void:
 
 
 ## Called by the pool each time the projectile is fired.
-## Modifiers pick their own per-shot state (homing finds its target) in begin().
 func launch(
 		hit: HitInfo,
 		start: Vector3,
@@ -49,6 +48,7 @@ func launch(
 	if shooter_body != null:
 		_exclude.append(shooter_body.get_rid())
 
+	# Modifiers get the launch state and pick their own targets.
 	for modifier: ProjectileModifier in modifiers:
 		modifier.begin(start, direction, hit)
 
