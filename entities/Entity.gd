@@ -17,7 +17,7 @@ func _ready() -> void:
 	stats = EntityStats.new(entity_data)
 	stats.changed.connect(_on_stat_changed)
 	
-	# initializeing components
+	# initializing components
 	health_component.initialize(stats)
 	movement_component.initialize(stats)
 	upgrade_component.initialize(stats)
