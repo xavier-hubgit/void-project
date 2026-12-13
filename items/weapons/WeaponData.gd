@@ -7,4 +7,4 @@ class_name WeaponData
 @export_range(0.1, 60.0) var fire_rate: float
 @export var magazine_size: int
 @export var ammo_cost: int = 1
-@export var threat: float
+@export var risk: float
