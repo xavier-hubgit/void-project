@@ -31,14 +31,18 @@ func spawn(
 		attack: AttackData,
 		upgrade_component: UpgradeComponent) -> Projectile:
 	var scene: PackedScene = attack.projectile_scene
+	if scene == null:
+		return null # Hitscan-only attack. The weapon shouldn't call this, but be safe.
+
 	var list: Array = _free.get(scene, [])
 	var projectile: Projectile
 	if list.is_empty():
 		projectile = _create(scene)
-		if projectile == null:
-			return null # _create already logged why.
 	else:
 		projectile = list.pop_back()
+	if projectile == null:
+		return null # _create() already pushed an error.
+
 	projectile.launch(hit, start, direction, attack, upgrade_component)
 	return projectile
 
