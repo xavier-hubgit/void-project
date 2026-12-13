@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://qvd7grc02huc"]
 
-[ext_resource type="Script" uid="uid://baujb4m8kbono" path="res://depriciated_player_script.gd" id="1_3vyb7"]
+[ext_resource type="Script" uid="uid://shbc0vuo1x8o" path="res://entities/Entity.gd" id="1_0vt5a"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_lqy16"]
 
@@ -9,10 +9,8 @@
 [sub_resource type="BoxMesh" id="BoxMesh_lqy16"]
 size = Vector3(0.1, 0.2, 1)
 
-[node name="player" type="CharacterBody3D" unique_id=997857385 node_paths=PackedStringArray("player_camera", "camera_pivot")]
-script = ExtResource("1_3vyb7")
-player_camera = NodePath("camera_pivot/player_camera")
-camera_pivot = NodePath("camera_pivot")
+[node name="player" type="CharacterBody3D" unique_id=997857385]
+script = ExtResource("1_0vt5a")
 
 [node name="player_collision" type="CollisionShape3D" parent="." unique_id=1905922010]
 shape = SubResource("CapsuleShape3D_lqy16")
@@ -20,10 +18,12 @@ shape = SubResource("CapsuleShape3D_lqy16")
 [node name="player_mesh" type="MeshInstance3D" parent="." unique_id=185612563]
 mesh = SubResource("CapsuleMesh_lqy16")
 
-[node name="camera_pivot" type="Marker3D" parent="." unique_id=140434253]
-transform = Transform3D(1, 0, 0, 0, 0.99354404, 0.11344731, 0, -0.11344731, 0.99354404, 0, 0, 0)
+[node name="yaw_pivot" type="Marker3D" parent="." unique_id=140434253]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1645521, 0)
 
-[node name="player_camera" type="Camera3D" parent="camera_pivot" unique_id=1878079227]
+[node name="pitch_pivot" type="Marker3D" parent="yaw_pivot" unique_id=1270005695]
+
+[node name="player_camera" type="Camera3D" parent="yaw_pivot/pitch_pivot" unique_id=1878079227]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0.967, 1.499)
 fov = 90.0
 
