@@ -10,7 +10,7 @@
 
 [sub_resource type="Resource" id="Resource_lqy16"]
 script = ExtResource("2_l7mxq")
-health = 1000.0
+health = 10000.0
 metadata/_custom_type_script = "uid://cmnjfhcxvt3wt"
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_lqy16"]

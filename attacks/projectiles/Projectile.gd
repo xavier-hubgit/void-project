@@ -20,6 +20,7 @@ var _distance_left: float = 0.0
 
 
 func _ready() -> void:
+	visible = false
 	set_physics_process(false) # Idle in the pool costs nothing.
 
 

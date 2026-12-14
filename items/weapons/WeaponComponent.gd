@@ -43,9 +43,11 @@ func equip(stack: ItemStack) -> void:
 	if _weapon != null:
 		push_warning("WeaponComponent: equip() while armed. Call unequip() first or rounds are lost.")
 	var weapon: WeaponData = stack.item_data as WeaponData
-	if weapon == null or weapon.attack == null or weapon.fire_rate <= 0.0:
-		push_warning("WeaponComponent: %s is not a usable weapon." % stack.item_data)
+	var problem: String = _find_data_problem(weapon)
+	if problem != "":
+		push_warning("WeaponComponent: %s is not usable: %s" % [stack.item_data, problem])
 		return
+	
 	_weapon = weapon
 	_loaded_ammo = 0
 	_cooldown = 0.0
@@ -135,3 +137,20 @@ func _deliver(hit: HitInfo, result: Dictionary) -> void:
 	var target: Node3D = hurtbox.owner as Node3D
 	upgrade_component.land_hit(hit, target)
 	hurtbox.receive_hit(hit)
+	
+## Returns "" if the data can fire, otherwise what's wrong. Runs once per equip, so it's free.
+func _find_data_problem(weapon: WeaponData) -> String:
+	if weapon == null:
+		return "not a WeaponData"
+	if weapon.attack == null:
+		return "no attack"
+	if weapon.fire_rate <= 0.0:
+		return "fire_rate is 0"
+	if weapon.magazine_size < weapon.ammo_cost or weapon.magazine_size <= 0:
+		return "magazine_size can't hold one shot"
+	var attack: AttackData = weapon.attack
+	if attack.hitscan_range <= 0.0 and attack.projectile_scene == null:
+		return "no hitscan_range and no projectile_scene, so it can't hit anything"
+	if attack.projectile_scene != null and (attack.projectile_speed <= 0.0 or attack.max_range <= 0.0):
+		return "projectile needs projectile_speed and max_range"
+	return ""

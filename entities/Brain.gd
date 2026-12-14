@@ -14,6 +14,10 @@ var wants_fire: bool = false
 ## World-space point the body wants to shoot at.
 var aim_point: Vector3 = Vector3.ZERO
 
+func _ready() -> void:
+	# Runs before the body each physics frame, so the body reads fresh intent.
+	process_physics_priority = -1
+
 ## Called by the body when it takes a hit. Override to react
 ## (flinch, become suspicious, switch to Chase).
 func on_damaged(_hit: HitInfo) -> void:

@@ -24,8 +24,6 @@ var _ray_query: PhysicsRayQueryParameters3D
 
 
 func _ready() -> void:
-	# Runs before the body each physics frame, so the body reads fresh intent.
-	process_physics_priority = -1
 	# Built once and reused, so nothing is allocated per frame.
 	var exclude: Array[RID] = [own_hurtbox.get_rid()]
 	_ray_query = PhysicsRayQueryParameters3D.new()

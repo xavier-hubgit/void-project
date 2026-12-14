@@ -53,5 +53,6 @@ mesh = SubResource("BoxMesh_lqy16")
 prewarm_count = 2
 
 [node name="test_dummy" parent="." unique_id=1248437972 instance=ExtResource("5_kfbq2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6780462, 0, 0)
 
 [editable path="player"]
