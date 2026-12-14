@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://bjlrgxnjdhq8o"]
+
+[ext_resource type="Script" uid="uid://bww15po2xs1kw" path="res://attacks/projectiles/Bullet.gd" id="1_xg7p4"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_lqy16"]
+radius = 0.05
+height = 0.2
+
+[node name="negotiator_attack" type="Node3D" unique_id=1460154669]
+script = ExtResource("1_xg7p4")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=365270909]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CapsuleMesh_lqy16")

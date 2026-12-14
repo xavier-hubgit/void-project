@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://bvsdsa2lpbbw1"]
+
+[ext_resource type="Script" uid="uid://shbc0vuo1x8o" path="res://entities/Entity.gd" id="1_ln57u"]
+[ext_resource type="PackedScene" uid="uid://b2vt5cqn6gub1" path="res://entities/components/HealthComponent/health_component.tscn" id="2_d3x1v"]
+[ext_resource type="Script" uid="uid://cmnjfhcxvt3wt" path="res://entities/EntityData.gd" id="2_l7mxq"]
+[ext_resource type="PackedScene" uid="uid://13wvd3akgpjo" path="res://entities/components/HurtboxComponent/hurtbox_component.tscn" id="3_ip81w"]
+[ext_resource type="PackedScene" uid="uid://c4bbn61ni4jvh" path="res://entities/components/MovementComponent/movement_component.tscn" id="4_d3x1v"]
+[ext_resource type="PackedScene" uid="uid://bg1wo34yxnq8a" path="res://entities/components/UpgradeComponent/upgrade_component.tscn" id="5_ip81w"]
+[ext_resource type="PackedScene" uid="uid://w0mcmscw41jg" path="res://entities/test_dummy/default_brain.tscn" id="7_rmcg6"]
+
+[sub_resource type="Resource" id="Resource_lqy16"]
+script = ExtResource("2_l7mxq")
+health = 1000.0
+metadata/_custom_type_script = "uid://cmnjfhcxvt3wt"
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_lqy16"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_4h6vu"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_lqy16"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4h6vu"]
+albedo_color = Color(0.6117647, 0, 0, 1)
+
+[node name="test_dummy" type="CharacterBody3D" unique_id=1248437972 node_paths=PackedStringArray("brain", "health_component", "movement_component", "upgrade_component")]
+collision_layer = 2
+collision_mask = 3
+script = ExtResource("1_ln57u")
+entity_data = SubResource("Resource_lqy16")
+brain = NodePath("default_brain")
+health_component = NodePath("health_component")
+movement_component = NodePath("movement_component")
+upgrade_component = NodePath("upgrade_component")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=641627496]
+shape = SubResource("CapsuleShape3D_lqy16")
+
+[node name="health_component" parent="." unique_id=1930111528 instance=ExtResource("2_d3x1v")]
+
+[node name="hurtbox_component" parent="." unique_id=1207006728 node_paths=PackedStringArray("health_component") instance=ExtResource("3_ip81w")]
+collision_layer = 4
+collision_mask = 0
+health_component = NodePath("../health_component")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="hurtbox_component" unique_id=428064317]
+shape = SubResource("CapsuleShape3D_4h6vu")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=893508408]
+mesh = SubResource("CapsuleMesh_lqy16")
+surface_material_override/0 = SubResource("StandardMaterial3D_4h6vu")
+
+[node name="movement_component" parent="." unique_id=28960908 instance=ExtResource("4_d3x1v")]
+
+[node name="upgrade_component" parent="." unique_id=653822272 instance=ExtResource("5_ip81w")]
+
+[node name="default_brain" parent="." unique_id=931019000 instance=ExtResource("7_rmcg6")]

@@ -1,8 +1,10 @@
 [gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://cf8yvxen3103m"]
 
 [ext_resource type="Script" uid="uid://b4aql6s5m3s3o" path="res://items/weapons/WeaponData.gd" id="1_t3tvu"]
+[ext_resource type="Resource" uid="uid://dc7k4s1vlvc27" path="res://items/weapons/negotiator/negotiator_attack_data.tres" id="1_y04cu"]
 
 [resource]
 script = ExtResource("1_t3tvu")
-fire_rate = 2.0
+attack = ExtResource("1_y04cu")
+fire_rate = 10.0
 metadata/_custom_type_script = "uid://b4aql6s5m3s3o"

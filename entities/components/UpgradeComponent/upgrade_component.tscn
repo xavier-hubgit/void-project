@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bg1wo34yxnq8a"]
+
+[ext_resource type="Script" uid="uid://ckp7m2gdvo32a" path="res://entities/components/UpgradeComponent/UpgradeComponent.gd" id="1_aad4y"]
+
+[node name="upgrade_component" type="Node" unique_id=653822272]
+script = ExtResource("1_aad4y")

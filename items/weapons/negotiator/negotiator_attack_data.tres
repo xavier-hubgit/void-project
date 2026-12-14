@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="AttackData" format=3 uid="uid://dc7k4s1vlvc27"]
+
+[ext_resource type="Script" uid="uid://cugw42ahu4doi" path="res://attacks/AttackData.gd" id="1_1dduc"]
+[ext_resource type="PackedScene" uid="uid://bjlrgxnjdhq8o" path="res://items/weapons/negotiator/negotiator_attack.tscn" id="1_a8rqm"]
+
+[resource]
+script = ExtResource("1_1dduc")
+projectile_scene = ExtResource("1_a8rqm")
+damage = 10.0
+metadata/_custom_type_script = "uid://cugw42ahu4doi"

@@ -1,6 +1,13 @@
 [gd_scene format=3 uid="uid://qvd7grc02huc"]
 
 [ext_resource type="Script" uid="uid://shbc0vuo1x8o" path="res://entities/Entity.gd" id="1_0vt5a"]
+[ext_resource type="Resource" uid="uid://dd4nrwjrhkgbv" path="res://entities/Player/player_data.tres" id="2_en1of"]
+[ext_resource type="PackedScene" uid="uid://c4bbn61ni4jvh" path="res://entities/components/MovementComponent/movement_component.tscn" id="2_s65uf"]
+[ext_resource type="PackedScene" uid="uid://13wvd3akgpjo" path="res://entities/components/HurtboxComponent/hurtbox_component.tscn" id="3_co8tj"]
+[ext_resource type="PackedScene" uid="uid://b2vt5cqn6gub1" path="res://entities/components/HealthComponent/health_component.tscn" id="4_xbwyr"]
+[ext_resource type="PackedScene" uid="uid://e4yifujonnnm" path="res://entities/Player/player_brain.tscn" id="5_en1of"]
+[ext_resource type="PackedScene" uid="uid://bg1wo34yxnq8a" path="res://entities/components/UpgradeComponent/upgrade_component.tscn" id="6_cwk4n"]
+[ext_resource type="PackedScene" uid="uid://d0ng0s54ww131" path="res://items/weapons/weapon_component.tscn" id="8_en1of"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_lqy16"]
 
@@ -9,8 +16,17 @@
 [sub_resource type="BoxMesh" id="BoxMesh_lqy16"]
 size = Vector3(0.1, 0.2, 1)
 
-[node name="player" type="CharacterBody3D" unique_id=997857385]
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_bves4"]
+
+[node name="player" type="CharacterBody3D" unique_id=997857385 node_paths=PackedStringArray("brain", "health_component", "movement_component", "upgrade_component")]
+collision_layer = 2
+collision_mask = 3
 script = ExtResource("1_0vt5a")
+entity_data = ExtResource("2_en1of")
+brain = NodePath("player_brain")
+health_component = NodePath("health_component")
+movement_component = NodePath("movement_component")
+upgrade_component = NodePath("upgrade_component")
 
 [node name="player_collision" type="CollisionShape3D" parent="." unique_id=1905922010]
 shape = SubResource("CapsuleShape3D_lqy16")
@@ -30,3 +46,36 @@ fov = 90.0
 [node name="gun_mesh" type="MeshInstance3D" parent="." unique_id=1913435649]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.46001875, 0.473638, -0.26030707)
 mesh = SubResource("BoxMesh_lqy16")
+
+[node name="movement_component" parent="." unique_id=28960908 instance=ExtResource("2_s65uf")]
+ground_friction = 100.0
+
+[node name="hurtbox_component" parent="." unique_id=1207006728 node_paths=PackedStringArray("health_component") instance=ExtResource("3_co8tj")]
+collision_layer = 4
+collision_mask = 0
+health_component = NodePath("../health_component")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="hurtbox_component" unique_id=908849223]
+shape = SubResource("CapsuleShape3D_bves4")
+
+[node name="health_component" parent="." unique_id=1930111528 instance=ExtResource("4_xbwyr")]
+
+[node name="player_brain" parent="." unique_id=503307356 node_paths=PackedStringArray("camera", "yaw_pivot", "pitch_pivot", "own_hurtbox") instance=ExtResource("5_en1of")]
+camera = NodePath("../yaw_pivot/pitch_pivot/player_camera")
+yaw_pivot = NodePath("../yaw_pivot")
+pitch_pivot = NodePath("../yaw_pivot/pitch_pivot")
+own_hurtbox = NodePath("../hurtbox_component")
+aim_mask = 5
+
+[node name="upgrade_component" parent="." unique_id=653822272 instance=ExtResource("6_cwk4n")]
+
+[node name="weapon_component" parent="." unique_id=519976177 node_paths=PackedStringArray("shooter", "brain", "upgrade_component", "own_hurtbox", "muzzle") instance=ExtResource("8_en1of")]
+shooter = NodePath("..")
+brain = NodePath("../player_brain")
+upgrade_component = NodePath("../upgrade_component")
+own_hurtbox = NodePath("../hurtbox_component")
+muzzle = NodePath("../Marker3D")
+hit_mask = 5
+
+[node name="Marker3D" type="Marker3D" parent="." unique_id=1534088214]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.41070682, 0.41157794, -0.6542529)

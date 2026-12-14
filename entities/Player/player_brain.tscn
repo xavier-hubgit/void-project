@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://e4yifujonnnm"]
+
+[ext_resource type="Script" uid="uid://byo8hmcv0o6hs" path="res://entities/Player/PlayerBrain.gd" id="1_u0b45"]
+
+[node name="player_brain" type="Node" unique_id=503307356]
+script = ExtResource("1_u0b45")

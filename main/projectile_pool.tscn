@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://bojvc5sn05k3j"]
+
+[ext_resource type="Script" uid="uid://cuvtaufaejexc" path="res://main/ProjectilePool.gd" id="1_o3xly"]
+
+[node name="projectile_pool" type="Node" unique_id=1617794051]
+script = ExtResource("1_o3xly")
+hit_mask = 5

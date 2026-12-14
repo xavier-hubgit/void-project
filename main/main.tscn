@@ -1,6 +1,10 @@
 [gd_scene format=3 uid="uid://3l7mveinn5rp"]
 
 [ext_resource type="PackedScene" uid="uid://qvd7grc02huc" path="res://entities/Player/player.tscn" id="1_o5qli"]
+[ext_resource type="Script" uid="uid://x5j0md6g75at" path="res://main/test_level.gd" id="1_pjrb6"]
+[ext_resource type="Resource" uid="uid://cf8yvxen3103m" path="res://items/weapons/negotiator/negotiator_data.tres" id="2_3wy1v"]
+[ext_resource type="PackedScene" uid="uid://bojvc5sn05k3j" path="res://main/projectile_pool.tscn" id="3_xwkvk"]
+[ext_resource type="PackedScene" uid="uid://bvsdsa2lpbbw1" path="res://entities/test_dummy/test_dummy.tscn" id="5_kfbq2"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sgp6g"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -18,7 +22,12 @@ glow_enabled = true
 
 [sub_resource type="BoxMesh" id="BoxMesh_lqy16"]
 
-[node name="main" type="Node3D" unique_id=227819937]
+[node name="main" type="Node3D" unique_id=227819937 node_paths=PackedStringArray("pool", "weapon", "dummies")]
+script = ExtResource("1_pjrb6")
+pool = NodePath("projectile_pool")
+weapon = NodePath("player/weapon_component")
+weapon_data = ExtResource("2_3wy1v")
+dummies = [NodePath("test_dummy")]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1281681642]
 environment = SubResource("Environment_0wfyh")
@@ -28,12 +37,21 @@ transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545
 shadow_enabled = true
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1237759197]
+collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=190522885]
 shape = SubResource("WorldBoundaryShape3D_lqy16")
 
 [node name="player" parent="." unique_id=997857385 instance=ExtResource("1_o5qli")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.079959)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=101861237]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
 mesh = SubResource("BoxMesh_lqy16")
+
+[node name="projectile_pool" parent="." unique_id=1617794051 instance=ExtResource("3_xwkvk")]
+prewarm_count = 2
+
+[node name="test_dummy" parent="." unique_id=1248437972 instance=ExtResource("5_kfbq2")]
+
+[editable path="player"]

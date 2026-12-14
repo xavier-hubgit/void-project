@@ -3,7 +3,6 @@ extends Resource
 class_name EntityData
 
 @export_category("identification")
-@export var scene: PackedScene
 @export var name: String
 
 @export_category("movement")
